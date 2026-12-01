@@ -36,6 +36,19 @@ In the desktop app: click **+** next to the prompt box, then **Plugins**,
 **Add marketplace** with `aidev-iprokszin/claude-quote-complete`, then
 **Add plugin**.
 
+## Upgrade
+
+From a shell, run both commands in this order, then restart Claude Code:
+
+```sh
+claude plugin marketplace update claude-quote-complete
+claude plugin update quote-complete@claude-quote-complete
+```
+
+The first command fetches the new version from GitHub, and the second
+installs it. Plugins from third-party marketplaces don't auto-update by
+default.
+
 ## Usage
 
 1. Let Claude answer something that mentions files, branches or commands.
