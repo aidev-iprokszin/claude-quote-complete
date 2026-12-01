@@ -1,0 +1,100 @@
+# quote-complete
+
+[![CI](https://github.com/aidev-iprokszin/claude-quote-complete/actions/workflows/ci.yml/badge.svg)](https://github.com/aidev-iprokszin/claude-quote-complete/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Tab-complete what Claude just told you.
+
+Claude Code draws file paths, branch names, commands and identifiers in its
+replies as `inline code`, shown in blue. When you answer, you often want to
+quote one of them. **quote-complete** turns those blue terms into ghost-text
+autocomplete in the prompt box:
+
+```
+❯ the new test te│sts/unit/test_old_kubeconfig.yml      ← dim ghost text
+                 └ press Tab to accept
+```
+
+## Install
+
+At the prompt of a Claude Code terminal session:
+
+```
+/plugin install quote-complete --marketplace aidev-iprokszin/claude-quote-complete
+```
+
+Answer `y` to add the marketplace, then pick a scope (user scope makes it
+active in every session). The mod is active right away, with no restart.
+
+From a shell instead:
+
+```sh
+claude plugin install quote-complete --marketplace aidev-iprokszin/claude-quote-complete
+```
+
+In the desktop app: click **+** next to the prompt box, then **Plugins**,
+**Add marketplace** with `aidev-iprokszin/claude-quote-complete`, then
+**Add plugin**.
+
+## Usage
+
+1. Let Claude answer something that mentions files, branches or commands.
+2. Start typing one of them, at least 2 letters. The rest of the newest
+   matching term appears as dim ghost text after your cursor.
+3. Keep typing to narrow the guess, or press **Tab** to accept it.
+
+Details:
+
+- Matching is a case-insensitive prefix match: `FIX` finds `fix/step2-minors`.
+- A leading backtick, quote or bracket is ignored, so typing `` `te `` works.
+- The newest reply wins when several terms match.
+- When no ghost is showing, Tab does what it always does.
+- Left out: fenced code blocks, subagent reports, `@` mentions and slash
+  commands at the start of the prompt.
+
+## Limitations
+
+- Terms are collected from replies that arrive while the mod is loaded, so a
+  resumed session starts with an empty list.
+- Ghost text draws in the terminal. Claude Code does not draw it in an empty
+  prompt box, over a remote host, or in screen-reader mode.
+
+## How it works
+
+quote-complete is a Claude Code mod: one TypeScript hooks module,
+[`hooks/register.ts`](hooks/register.ts).
+
+| Hook | Role |
+| --- | --- |
+| `turn.complete` | Pulls the inline code spans out of each main-loop reply into the session's state |
+| `prompt.edit` | Finds the word at the cursor and adds a dim `virtualText` decoration with the rest of the best match |
+| `ui.key` (Tab, prompt) | When a guess is showing, writes the full term into the prompt and takes the key |
+| `prompt.change` | Clears the guess when the box changes by other means (history, submit, undo) |
+
+## Development
+
+Run the mod from a checkout without installing it:
+
+```sh
+claude --plugin-dir .
+```
+
+Check and test it:
+
+```sh
+claude plugin validate .
+claude plugin test .
+```
+
+Tests live in [`hooks/register.test.ts`](hooks/register.test.ts). CI runs both
+commands on every push and pull request.
+
+## Contributing
+
+Issues and pull requests are welcome. For a bug, include what you typed, the
+term you expected and your `claude --version`. Please add a test for any
+change in behavior.
+
+## License
+
+[MIT](LICENSE)

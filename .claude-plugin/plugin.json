@@ -1,0 +1,14 @@
+{
+  "name": "quote-complete",
+  "version": "0.1.0",
+  "description": "Ghost-text autocomplete in the prompt for the `inline code` terms (shown blue) in Claude's replies; Tab accepts",
+  "author": {
+    "name": "aidev-iprokszin",
+    "url": "https://github.com/aidev-iprokszin"
+  },
+  "homepage": "https://github.com/aidev-iprokszin/claude-quote-complete",
+  "repository": "https://github.com/aidev-iprokszin/claude-quote-complete",
+  "license": "MIT",
+  "keywords": ["autocomplete", "prompt", "ghost-text", "tab-completion", "productivity"],
+  "types": "./types/index.d.ts"
+}

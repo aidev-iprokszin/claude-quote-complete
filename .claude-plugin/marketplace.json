@@ -1,0 +1,15 @@
+{
+  "name": "claude-quote-complete",
+  "description": "Tab-complete the blue inline-code terms from Claude's replies in the Claude Code prompt",
+  "owner": {
+    "name": "aidev-iprokszin",
+    "url": "https://github.com/aidev-iprokszin"
+  },
+  "plugins": [
+    {
+      "name": "quote-complete",
+      "source": "./",
+      "description": "Ghost-text autocomplete for the `inline code` terms in Claude's replies; Tab accepts"
+    }
+  ]
+}
