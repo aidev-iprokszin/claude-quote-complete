@@ -71,7 +71,7 @@ test('no ghost for fenced code, @ mentions, single letters or no match', async (
   }
 })
 
-test('newest reply wins', async ($, on) => {
+test('a new reply replaces the previous reply\'s terms', async ($, on) => {
   engineEdit(on)
   on('turn.complete', (_: unknown, e: any) => ({ text: e.answer }))
   await reply($, REPLY)
@@ -79,4 +79,27 @@ test('newest reply wins', async ($, on) => {
 
   const r = await type($, 'tests/u', 'n')
   expect(r.decorations?.[0]?.virtualText).toBe('it/test_archives_link.yml')
+
+  const gone = await type($, 'fi', 'x')
+  expect(gone.decorations ?? []).toEqual([])
+})
+
+test('a reply with no blue terms empties the list', async ($, on) => {
+  engineEdit(on)
+  on('turn.complete', (_: unknown, e: any) => ({ text: e.answer }))
+  await reply($, REPLY)
+  await reply($, 'Done, nothing to quote here.')
+
+  const r = await type($, 'fi', 'x')
+  expect(r.decorations ?? []).toEqual([])
+})
+
+test('a turn with no visible text keeps the list', async ($, on) => {
+  engineEdit(on)
+  on('turn.complete', (_: unknown, e: any) => ({ text: e.answer }))
+  await reply($, REPLY)
+  await reply($, '')
+
+  const r = await type($, 'fi', 'x')
+  expect(r.decorations?.[0]?.virtualText).toBe('/step2-minors')
 })

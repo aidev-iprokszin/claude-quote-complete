@@ -3,7 +3,7 @@ import type { Register } from 'claude-code'
 
 import type { Terms } from '../types'
 
-// The `inline code` spans of Claude's replies (drawn blue), newest first.
+// The `inline code` spans (drawn blue) of Claude's latest reply.
 const terms = atom({ plugin: 'quote-complete', key: 'terms' } as const, [] as Terms)
 
 const MAX_TERMS = 500
@@ -22,23 +22,15 @@ export function extractTerms(markdown: string): string[] {
   return found
 }
 
-/** Newest reply's terms first, each once, capped. */
-export function mergeTerms(old: readonly string[], fresh: readonly string[]): string[] {
-  const out: string[] = []
-  const seen = new Set<string>()
-  for (const t of [...fresh, ...old]) {
-    if (!seen.has(t)) {
-      seen.add(t)
-      out.push(t)
-    }
-  }
-  return out.slice(0, MAX_TERMS)
+/** Each term once, in the order the reply gives them, capped. */
+export function uniqueTerms(found: readonly string[]): string[] {
+  return [...new Set(found)].slice(0, MAX_TERMS)
 }
 
 export type Guess = { start: number; end: number; term: string; typed: string }
 
 /**
- * The term to propose for the word ending at `cursor`: the newest term the
+ * The term to propose for the word ending at `cursor`: the first term the
  * typed word is a case-insensitive prefix of. None mid-word, for an @ mention
  * or a slash command, or below MIN_TYPED characters.
  */
@@ -63,9 +55,10 @@ export const register: Register = on => {
   let shown: { text: string; cursor: number; guess: Guess } | null = null
 
   on('turn.complete', async ($, e, next) => {
+    // Each reply starts a fresh list; a turn that showed no text keeps it.
     if (e.agentId === undefined && e.answer) {
-      const fresh = extractTerms(e.answer)
-      if (fresh.length > 0) await update($, terms, old => mergeTerms(old, fresh))
+      const fresh = uniqueTerms(extractTerms(e.answer))
+      await update($, terms, () => fresh)
     }
     return next(e)
   })

@@ -39,7 +39,7 @@ In the desktop app: click **+** next to the prompt box, then **Plugins**,
 ## Usage
 
 1. Let Claude answer something that mentions files, branches or commands.
-2. Start typing one of them, at least 2 letters. The rest of the newest
+2. Start typing one of them, at least 2 letters. The rest of the first
    matching term appears as dim ghost text after your cursor.
 3. Keep typing to narrow the guess, or press **Tab** to accept it.
 
@@ -47,15 +47,20 @@ Details:
 
 - Matching is a case-insensitive prefix match: `FIX` finds `fix/step2-minors`.
 - A leading backtick, quote or bracket is ignored, so typing `` `te `` works.
-- The newest reply wins when several terms match.
+- Only Claude's latest reply counts: each new reply replaces the list, so
+  terms from earlier in the conversation stop showing up. A turn that showed
+  no text (an interrupt before any reply) keeps the list.
+- When several terms match, the one that comes first in the reply wins.
 - When no ghost is showing, Tab does what it always does.
 - Left out: fenced code blocks, subagent reports, `@` mentions and slash
   commands at the start of the prompt.
 
 ## Limitations
 
-- Terms are collected from replies that arrive while the mod is loaded, so a
-  resumed session starts with an empty list.
+- Terms come from replies that arrive while the mod is loaded, so a resumed
+  session starts with an empty list until Claude's next reply.
+- Only the reply's final text is read; text Claude wrote between tool calls
+  earlier in the same turn is not.
 - Ghost text draws in the terminal. Claude Code does not draw it in an empty
   prompt box, over a remote host, or in screen-reader mode.
 
@@ -66,7 +71,7 @@ quote-complete is a Claude Code mod: one TypeScript hooks module,
 
 | Hook | Role |
 | --- | --- |
-| `turn.complete` | Pulls the inline code spans out of each main-loop reply into the session's state |
+| `turn.complete` | Replaces the session's list with the inline code spans of the latest main-loop reply |
 | `prompt.edit` | Finds the word at the cursor and adds a dim `virtualText` decoration with the rest of the best match |
 | `ui.key` (Tab, prompt) | When a guess is showing, writes the full term into the prompt and takes the key |
 | `prompt.change` | Clears the guess when the box changes by other means (history, submit, undo) |

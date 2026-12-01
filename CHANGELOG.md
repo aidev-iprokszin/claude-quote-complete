@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-11-30
+
+### Changed
+
+- Only the latest reply's terms are offered: each new reply from Claude
+  replaces the list instead of adding to it. A reply with no inline code
+  empties it; a turn that showed no text keeps it.
+- When several terms match, the first one in the reply wins.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

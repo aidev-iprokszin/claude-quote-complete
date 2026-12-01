@@ -1,6 +1,6 @@
 {
   "name": "quote-complete",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Ghost-text autocomplete in the prompt for the `inline code` terms (shown blue) in Claude's replies; Tab accepts",
   "author": {
     "name": "aidev-iprokszin",
