@@ -23,13 +23,14 @@ At the prompt of a Claude Code terminal session:
 /plugin install quote-complete --marketplace aidev-iprokszin/claude-quote-complete
 ```
 
-Answer `y` to add the marketplace, then pick a scope (user scope makes it
-active in every session). The mod is active right away, with no restart.
+Answer `y` to add the marketplace, then pick **user** scope so the mod works
+in every project. Project or local scope limits it to the current folder. The
+mod is active right away, with no restart.
 
 From a shell instead:
 
 ```sh
-claude plugin install quote-complete --marketplace aidev-iprokszin/claude-quote-complete
+claude plugin install quote-complete --marketplace aidev-iprokszin/claude-quote-complete --scope user
 ```
 
 In the desktop app: click **+** next to the prompt box, then **Plugins**,
